@@ -1,0 +1,18 @@
+Dependent Variable: REVENUE
+Method: Least Squares
+Date: 03/12/26 Time: 10:02
+Sample: 1 80
+Included observations: 80
+White heteroskedasticity-consistent standard errors & covariance
+
+Variable      Coefficient   Std. Error   t-Statistic   Prob.
+C              1.500000      0.500000     3.000000      0.0036
+AD             0.400000      0.200000     2.000000      0.0490
+
+R-squared             0.180000    Mean dependent var     3.000000
+Adjusted R-squared    0.169487    S.D. dependent var     1.000000
+S.E. of regression    0.910000    Akaike info criterion  2.700000
+Sum squared resid     64.60000    Schwarz criterion      2.760000
+Log likelihood       -106.0000    Hannan-Quinn criter.   2.724000
+F-statistic           17.12000    Durbin-Watson stat     1.900000
+Prob(F-statistic)     0.000080

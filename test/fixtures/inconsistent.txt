@@ -1,0 +1,10 @@
+Dependent Variable: Y
+Included observations: 30
+
+Variable      Coefficient   Std. Error   t-Statistic   Prob.
+X              1.000000      1.000000     5.000000      0.0001
+
+R-squared             0.100000
+Adjusted R-squared    0.067857
+F-statistic            3.111111
+Prob(F-statistic)      0.088000

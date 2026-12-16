@@ -1,0 +1,10 @@
+{
+  "name": "reg-table-word",
+  "private": true,
+  "type": "module",
+  "description": "把 EViews、Stata 回归结果整理成可复制到 Word 的中文论文三线表。",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

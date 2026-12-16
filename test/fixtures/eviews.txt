@@ -1,0 +1,21 @@
+Dependent Variable: REVENUE
+Method: Least Squares
+Date: 03/12/26 Time: 09:41
+Sample: 1 120
+Included observations: 120
+
+Variable      Coefficient   Std. Error   t-Statistic   Prob.
+C              2.104583      0.662104     3.178321      0.0019
+LOG(AD)        0.318820      0.102244     3.118200      0.0023
+AD             0.673042      0.188441     3.571740      0.0005
+SIZE           0.241887      0.095552     2.531470      0.0127
+LEV           -0.418663      0.203318    -2.059150      0.0416
+TINY           1.25E-03      4.00E-04     3.125000      0.0022
+
+R-squared             0.284410    Mean dependent var     8.102334
+Adjusted R-squared    0.265903    S.D. dependent var     1.440218
+S.E. of regression    1.233904    Akaike info criterion  3.301122
+Sum squared resid     6.13E+09    Schwarz criterion      3.394138
+Log likelihood       -194.0673    Hannan-Quinn criter.   3.338910
+F-statistic           15.37622    Durbin-Watson stat     1.842110
+Prob(F-statistic)     0.000000

@@ -1,0 +1,13 @@
+Dependent Variable: REVENUE
+Method: Least Squares
+Included observations: 40
+
+Variable      Coefficient   Std. Error   t-Statistic   Prob.
+C              1.000000      0.250000     4.000000      0.0003
+AD             0.673         not_a_number 3.571740      0.0005
+SIZE           0.200000      0.100000     2.000000      0.0520
+
+R-squared             0.200000    Mean dependent var     1.000000
+Adjusted R-squared    0.156757    S.D. dependent var     1.000000
+F-statistic            4.625000    Durbin-Watson stat     1.700000
+Prob(F-statistic)      0.016000

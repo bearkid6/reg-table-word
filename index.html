@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>回归结果三线表</title>
+  <meta name="description" content="把 EViews、Stata 的回归结果整理成可复制到 Word 的中文论文三线表。数据只在浏览器本地处理。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f6f1e7'/%3E%3Cpath d='M6 8h20M6 14h20M6 26h20' stroke='%231f1a17' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="eyebrow">本地工具 · 不上传数据</p>
+    <h1>回归结果三线表</h1>
+    <p class="lead">把 EViews、Stata 或现成的回归表，整理成论文里的三线表。复制到 Word，或下载 .docx。系数、标准误和星号只在这台设备的浏览器里处理，页面不会联网。</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel" id="input-panel" aria-labelledby="input-title">
+      <div class="panel-head">
+        <h2 id="input-title">粘贴原文</h2>
+        <p>可以一次粘贴好几段回归，它们会并成左右几列。读不准的地方会空着，并写明原因。</p>
+      </div>
+      <label class="sr-only" for="source">回归输出</label>
+      <textarea id="source" spellcheck="false" placeholder="在这里粘贴 EViews 方程输出、Stata 的 regress 结果，或用逗号、制表符分开的表。"></textarea>
+      <div class="actions">
+        <button type="button" id="parse" class="primary">解析</button>
+        <button type="button" id="example">加载示例</button>
+        <button type="button" id="import">导入 CSV</button>
+        <button type="button" id="clear">清空</button>
+        <input id="file" type="file" accept=".csv,.txt,text/csv,text/plain" hidden>
+      </div>
+    </section>
+
+    <section class="panel" id="status-panel" aria-live="polite">
+      <p id="summary" class="summary">还没有解析。</p>
+      <div id="warnings"></div>
+    </section>
+
+    <section class="sheet" id="preview-panel" aria-labelledby="preview-title">
+      <div class="sheet-bar">
+        <h2 id="preview-title">三线表</h2>
+        <div class="actions">
+          <button type="button" id="copy">复制到 Word</button>
+          <button type="button" id="download" class="primary">下载 .docx</button>
+        </div>
+      </div>
+      <p id="preview-empty" class="empty">粘贴回归输出后点“解析”，或先加载一份虚构示例。</p>
+      <div id="preview" class="preview"></div>
+      <p id="copy-status" class="status" role="status"></p>
+    </section>
+
+    <section class="panel" id="edit-panel" aria-labelledby="edit-title">
+      <div class="panel-head">
+        <h2 id="edit-title">核对与修改</h2>
+        <p>改小数位、括号或星号时，会按原文重新填数字。变量名、列名、表题，以及你改过的表注会保留。</p>
+      </div>
+      <div class="options">
+        <label>括号里显示
+          <select id="paren">
+            <option value="se">标准误</option>
+            <option value="stat">t 或 z 统计量</option>
+          </select>
+        </label>
+        <label>小数位
+          <select id="digits">
+            <option value="raw">按原文</option>
+            <option value="3">保留 3 位</option>
+            <option value="4">保留 4 位</option>
+          </select>
+        </label>
+        <label>星号
+          <select id="stars">
+            <option value="auto">自动</option>
+            <option value="source">沿用原文</option>
+            <option value="p">按 p 值：* 10%，** 5%，*** 1%</option>
+            <option value="none">不标</option>
+          </select>
+        </label>
+      </div>
+      <label class="field">表题
+        <input id="title" type="text" autocomplete="off" placeholder="表 1　回归结果">
+      </label>
+      <div id="editor"></div>
+      <label class="field">表注
+        <textarea id="note" rows="3"></textarea>
+      </label>
+      <button type="button" id="reset-note">恢复自动表注</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>没有服务器，也没有统计运算。页面不会补一个原文里没有的系数。打开方式是把本仓库放到 GitHub Pages 的主分支根目录，地址是 <a href="https://bearkid6.github.io/reg-table-word/">bearkid6.github.io/reg-table-word</a>。</p>
+    <p><a href="https://github.com/bearkid6/reg-table-word">查看源代码</a></p>
+  </footer>
+  <noscript>请启用 JavaScript。启用后，计算仍然只在你的浏览器里进行。</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
